@@ -31,7 +31,6 @@ void main () {
         "quantity": quantity };
 
         print("Product added successfully!");
-
     }
 
     else if (choice == "2") {
@@ -44,21 +43,42 @@ void main () {
         print("No products available.");
       } else {
         inventory.forEach((name, details) {
-          print("$name\t${details["price"]}\t${details["quantity"]}");
+          print("$name\t    ${details["price"]}\t    ${details["quantity"]}");
         });
       }
 
       print("\nTotal Sale: $totalSale");
-
-   
-
-
     }
 
+    else if (choice == "3") {
+      stdout.write("Enter product name: ");
+      String name = stdin.readLineSync()!;
 
-   
+      if (inventory.containsKey(name)) {
+        stdout.write("Enter quantity: ");
+        int quantity = int.parse(stdin.readLineSync()!);
 
-     
+        int currentQty = inventory[name]!["quantity"];
+        double price = inventory[name]!["price"];
+
+        if (quantity <= currentQty) {
+          inventory[name]!["quantity"] = currentQty - quantity;
+          totalSale = totalSale + (price * quantity);
+          print("Product sold successfully!");
+        } else {
+          print("Insufficient stock!");
+        }
+      } else {
+        print("Product not found!");
+      }
+    } 
+    else if (choice == "4") {
+      print("Exiting...");
+      break;
+    } 
+    else {
+      print("Invalid choice!");
+      }
 
     }
   }
